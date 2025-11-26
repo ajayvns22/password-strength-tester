@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POOJA BATTERY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: rgb(11, 113, 96);
+      background-image: url('blog-28oct21-big_46b9582c-3251-47dc-b660-234659edec5d.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .sidebar-toggle {
+      position: fixed;
+      top: 10px;
+      left: 5px;
+      background-color: rgba(207, 2, 238, 0.7);
+      color: rgb(1, 8, 27);
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      z-index: 1001;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      width: 150px;
+      background-color: rgb(211, 247, 214);
+      color: black;
+      height: 50vh;
+      padding-top: 60px;
+      position: absolute;
+      left: -250px;
+      top: 0;
+      z-index: 1000;
+      transition: left 0.3s ease;
+    }
+
+    .sidebar.show {
+      left: 0;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 20px;
+    }
+
+    .sidebar nav a {
+      color: black;
+      text-decoration: none;
+      margin: 15px 0;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .main-content {
+      padding-top: 80px;
+      width: 100%;
+    }
+
+    header {
+      background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(11, 117, 183, 0.5));
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 998;
+      color: rgb(106, 214, 214);
+    }
+
+    .hero-text {
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      padding: 10px 20px;
+      background-color: rgba(153, 91, 228, 0.5);
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 20px;
+      text-align: left;
+      background-color: rgba(223, 13, 13, 0.5);
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      text-align: center;
+      font-size: 0.8em;
+      color: #ddd;
+    }
+
+    .contact-links a {
+      display: block;
+      margin: 8px 0;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input, textarea, button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #ff9900;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .battery-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .battery-item {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .battery-item img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+
+    .battery-item p {
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .battery-item a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .battery-item a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text {
+        font-size: 1.5rem;
+        padding: 8px 12px;
+        white-space: normal;
+      }
+
+      .sidebar-toggle {
+        font-size: 1.2rem;
+        padding: 8px 12px;
+      }
+
+      .sidebar nav a {
+        font-size: 0.9rem;
+      }
+
+      section {
+        margin: 10px 5px;
+        padding: 15px;
+      }
+
+      .main-content {
+        padding-top: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+  <div class="sidebar" id="sidebar">
+    <nav>
+      <a href="#home" onclick="toggleSidebar()">Home</a>
+      <a href="#about" onclick="toggleSidebar()">About</a>
+      <a href="#blog" onclick="toggleSidebar()">Blog</a>
+      <a href="#contact" onclick="toggleSidebar()">Contact</a>
+      <a href="#batteries" onclick="toggleSidebar()">Batteries</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="main-content">
+      <header>
+        <div class="hero-text">Welcome to POOJA BATTERY</div>
+      </header>
+
+    
+
+      <section id="about">
+        <h2>About Us</h2>
+        <p>Welcome to POOJA BATTERY, your trusted destination in Varanasi for all kinds of inverter batteries, car batteries, bike batteries, and energy solutions.
+          We are not just a battery shop — we are your power partner, keeping your home, vehicle, and business running without interruption.</p>
+          
+          <p>🔧 What We Do:</p>
+          <p>With years of experience in battery sales and service, we provide:</p>
+          
+          <p>High-performance batteries from top brands like Exide, Amaron, Luminous, and more.</p>
+          
+          <p>Expert guidance to help you choose the right battery</p>
+          
+          <p>Fast installation & home delivery (on request)</p>
+          
+          <p>Battery check-up, maintenance, and water top-up</p>
+          
+          <p>🎯 Why Choose Us?</p>
+          
+          <p>✅ Honest pricing, no hidden charges</p>
+          
+          <p>✅ Friendly support & genuine advice</p>
+          
+          <p>✅ 100% original products with warranty</p>
+          
+          
+          <p>✅ Trusted by hundreds of happy customers in Varanasi.</p>
+      </section>
+
+      <section id="blog">
+        <h2>Blog</h2>
+        <p>Stay updated with battery maintenance tips, new product launches, and energy solutions.</p>
+        <h3>🔋 Top 5 Battery Care Tips</h3>
+        <p>1. ✅ Check Water Level Regularly
+          → For inverter and lead-acid batteries, top up only with distilled water every 2–3 months.</p>
+        <p>2. 🧼 Clean Battery Terminals
+          → Keep terminals free from rust/corrosion. Use a brush and apply petroleum jelly afterward.</p>
+        <p>3. 🔋 Avoid Deep Discharge
+          → Don’t let the battery drain fully. Always recharge before it hits 0%.</p>
+        <p>4. 🌬️ Ensure Proper Ventilation
+          → Keep your battery in a cool, dry, and airy place to avoid overheating.</p>
+        <p>5.🕒 Use It Regularly
+          → Don’t let the battery sit idle for long. Use inverter loads or ride your bike/car regularly.</p>
+      </section>
+
+      <section id="batteries">
+        <h2>Our Battery Range</h2>
+        <div class="battery-gallery">
+          <div class="battery-item">
+            <img src="https://m.media-amazon.com/images/I/71pVKH+Xc5L._SL1500_.jpg" alt="Exide IT500 150Ah Tall Tubular Battery">
+            <p>Exide IT500 150Ah Tall Tubular Battery</p>
+            <a href="https://www.amazon.in/ExideS-500-Tall-Tubular-Battery/dp/B072KXZS5K" target="_blank">View Details</a>
+          </div>
+          <div class="battery-item">
+            <img src="https://winmin.in/wp-content/uploads/2021/06/Exide-Insta-Brite-IB1350-135AH-Battery.jpg" alt="Exide Insta Brite IB1350 135Ah Battery">
+            <p>Exide Insta Brite IB1350 135Ah Battery</p>
+            <a href="https://winmin.in/product/exide-insta-brite-ib1350-135ah-battery/" target="_blank">View Details</a>
+          </div>
+          <div class="battery-item">
+            <img src="https://jkbatteryshop.com/wp-content/uploads/2020/01/Exide-Inva-Master-IMTT1500.jpg" alt="Exide Inva Master IMTT1500 150Ah Tall Tubular Battery">
+            <p>Exide Inva Master IMTT1500 150Ah</p>
+            <a href="https://jkbatteryshop.com/product/exide-inva-master-imtt1500150ah-tall-tubular-battery/" target="_blank">View Details</a>
+          </div>
+          <div class="battery-item">
+            <img src="https://www.tayna.co.uk/images/Exide-EP650.jpg" alt="Exide EP650 DUAL AGM Leisure Marine Battery">
+            <p>Exide EP650 DUAL AGM Marine Battery</p>
+            <a href="https://www.tayna.co.uk/leisure-batteries/exide/ep650/" target="_blank">View Details</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Need help or have a question? Reach out at ajayvns2003@gmail.com</p>
+        <div class="contact-links">
+          <p>📞 Call us: <a href="tel:+919935429240">+91 9935429240</a></p>
+          <p>📱 WhatsApp: <a href="https://wa.me/919935429240" target="_blank">Chat on WhatsApp</a></p>
+          <p>📸 Instagram: <a href="https://www.instagram.com/poojabattry" target="_blank">@poojabattry</a></p>
+          <p>📍 Location: <a href="https://maps.google.com/?q=Varanasi, Uttar Pradesh" target="_blank">Varanasi, Uttar Pradesh</a></p>
+        </div>
+
+        <h3>Request a Callback</h3>
+        <form action="mailto:ajayvns2003@gmail.com" method="post" enctype="text/plain">
+          <form action="https://formsubmit.co/ajayvns2003@gmail.com" method="POST">
+            <input type="text" name="Name" placeholder="Your Name" required>
+            <input type="tel" name="Phone" placeholder="Your Phone Number" required>
+            <textarea name="Message" placeholder="Your Message" rows="4"></textarea>
+            
+            <!-- Optional fields -->
+            <input type="hidden" name="_subject" value="New Callback Request!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html">
+            
+            <button type="submit">Submit</button>
+          </form>
+          
+      </section>
+
+      <footer>
+        &copy; 2025 POOJA BATTERY. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

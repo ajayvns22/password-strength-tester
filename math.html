@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Math Chatbot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #2b5876, #4e4376);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      width: 420px;
+      background: #ffffff10;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      border: 1px solid #ffffff30;
+    }
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 15px;
+    }
+    .chat-box {
+      height: 300px;
+      overflow-y: auto;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fefefe;
+      color: #333;
+    }
+    .user, .bot {
+      margin: 5px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+    .user {
+      background-color: #cce5ff;
+      text-align: right;
+      margin-left: auto;
+    }
+    .bot {
+      background-color: #d4edda;
+      text-align: left;
+      margin-right: auto;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <h2>📐 Math Chatbot</h2>
+  <div class="chat-box" id="chatBox"></div>
+  <div class="input-group">
+    <input type="text" id="userInput" placeholder="Enter math (e.g., 5 + 3)" />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput").value.trim();
+    if (!input) return;
+
+    const chatBox = document.getElementById("chatBox");
+    const userMessage = document.createElement("div");
+    userMessage.className = "user";
+    userMessage.textContent = "You: " + input;
+    chatBox.appendChild(userMessage);
+
+    let result;
+    try {
+      result = eval(input);
+      const botMessage = document.createElement("div");
+      botMessage.className = "bot";
+      botMessage.textContent = "Bot: The answer is " + result;
+      chatBox.appendChild(botMessage);
+    } catch (error) {
+      const errorMessage = document.createElement("div");
+      errorMessage.className = "bot";
+      errorMessage.textContent = "Bot: Sorry, I couldn't understand that.";
+      chatBox.appendChild(errorMessage);
+    }
+
+    document.getElementById("userInput").value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
